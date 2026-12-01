@@ -1,0 +1,33 @@
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-surface);
+  position: relative;
+}
+
+.chat-list__items {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: listFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes listFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.chat-list__empty {
+  margin: 48px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
